@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GenomeGPT: Leveraging Genomics With Data Science for Early Disease Detection</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <button class="icon-btn">←</button>
+            <div class="user-info">
+                <h1 id="patient-name-display" style="font-size: 1.2rem;">GenomeGPT: Leveraging Genomics With Data
+                    Science for Early Disease Detection</h1>
+                <span class="user-id">ID: <span id="patient-id-display">--</span></span>
+            </div>
+            <button class="icon-btn">•••</button>
+        </header>
+
+        <!-- Status / Errors -->
+        <div id="status-banner" class="status-banner" style="display:none;"></div>
+
+        <!-- Stats Row -->
+        <div class="stats-row">
+            <div class="stat-pill">AGE <span class="val" id="disp-age">--</span></div>
+            <div class="stat-pill">BMI <span class="val" id="disp-bmi">--</span></div>
+            <div class="stat-pill">HbA1c <span class="val" id="disp-hba1c">--</span></div>
+        </div>
+
+        <!-- Input Section (Collapsible or visible) -->
+        <div class="input-section">
+            <h3>Patient Data Input</h3>
+            <div class="form-row">
+                <div class="input-group">
+                    <label>Patient ID</label>
+                    <input type="text" id="in-patient-id" placeholder="e.g. PT-8492-AX">
+                    <div class="hint">Used for saving results and feedback.</div>
+                </div>
+                <div class="input-group">
+                    <label>Mode</label>
+                    <div class="toggle-row">
+                        <label class="toggle">
+                            <input type="checkbox" id="in-demo-mode" checked>
+                            <span class="slider"></span>
+                        </label>
+                        <span class="toggle-label" id="disp-mode">Demo</span>
+                    </div>
+                    <div class="hint">Demo mode is for presentations; research mode expects real sequences and stable models.</div>
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Patient Name</label>
+                <input type="text" id="in-name" placeholder="Enter patient name">
+            </div>
+            <div class="input-group">
+                <label>DNA Sequence (FASTA/String) or Upload File</label>
+                <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 5px;">
+                    <input type="file" id="in-file" accept=".fasta,.fna,.ffn,.gff3,.txt" style="font-size: 0.8rem;">
+                </div>
+                <textarea id="in-dna" placeholder="Paste DNA sequence (e.g. ATCG...)" rows="3"></textarea>
+                <div class="hint" id="dna-hint">Allowed: A/C/G/T/N. FASTA headers (lines starting with `>`) are ignored.</div>
+            </div>
+            <div class="form-row">
+                <div class="input-group">
+                    <label>Age</label>
+                    <input type="number" id="in-age" value="54">
+                </div>
+                <div class="input-group">
+                    <label>BMI</label>
+                    <input type="number" id="in-bmi" step="0.1" value="32.4">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="input-group">
+                    <label>HbA1c</label>
+                    <input type="number" id="in-hba1c" step="0.1" value="6.8">
+                </div>
+                <div class="input-group">
+                    <label>Sedentary (Hrs)</label>
+                    <input type="number" id="in-sed" step="0.5" value="6.0">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="input-group" style="flex:1">
+                    <label>Family History (0/1)</label>
+                    <select id="in-fam">
+                        <option value="0">No</option>
+                        <option value="1" selected>Yes</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn-analyze" onclick="analyzePatient()">⚡ START ANALYSIS</button>
+        </div>
+
+        <!-- Main Gauge Section -->
+        <div class="gauge-section">
+            <h2>Fusion Risk Score</h2>
+            <div class="gauge-container">
+                <div class="gauge-bg"></div>
+                <div class="gauge-progress"></div> <!-- Canvas or SVG handled in CSS/JS -->
+                <div class="gauge-overlay">
+                    <span class="label">PROBABILITY</span>
+                    <span class="percentage" id="risk-score-display">--%</span>
+                    <div class="risk-badge" id="risk-badge">CALCULATING</div>
+                </div>
+            </div>
+            <p class="gauge-desc">
+                Combined analysis indicates significant predisposition to Type 2 Diabetes based on current markers.
+            </p>
+        </div>
+
+        <!-- Model Breakdown -->
+        <div class="breakdown-card" id="breakdown-card" style="display:none;">
+            <h3>Model Breakdown</h3>
+            <div class="breakdown-grid">
+                <div class="breakdown-item">
+                    <span class="k">Genomic</span>
+                    <span class="v" id="disp-genomic">--%</span>
+                </div>
+                <div class="breakdown-item">
+                    <span class="k">Phenotypic</span>
+                    <span class="v" id="disp-phenotypic">--%</span>
+                </div>
+                <div class="breakdown-item">
+                    <span class="k">Fusion</span>
+                    <span class="v" id="disp-fusion">--%</span>
+                </div>
+            </div>
+            <button class="btn-secondary" onclick="downloadReport()">⬇ Download Report (JSON)</button>
+        </div>
+
+        <!-- Genetic Markers Section (NEW) -->
+        <div class="markers-section" id="markers-section" style="display:none;">
+            <h3>🧬 Detected Genetic Markers</h3>
+            <div id="diabetus-alert" class="diabetus-alert" style="display:none;">
+                <span class="alert-icon">⚠️</span>
+                <div class="alert-content">
+                    <strong>DIABETUS SEQUENCE DETECTED</strong>
+                    <p>Critical rule-based marker `DIABETUS_SEQ_MATCH` identified in patient DNA.</p>
+                </div>
+            </div>
+            <div id="snp-badges" class="snp-container"></div>
+        </div>
+
+        <!-- AI Insight Card -->
+        <div class="insight-card">
+            <div class="card-header">
+                <span class="sparkle-icon">✨</span>
+                <h3>AI Clinical Insight</h3>
+            </div>
+            <div class="card-content">
+                <p id="insight-text">
+                    Initializing "The Brain" architecture... fetching real-time genetic and clinical data...
+                </p>
+            </div>
+            <div class="card-actions">
+                <button class="btn-primary" onclick="generatePlan()">📄 Generate Plan</button>
+                <div class="feedback-group">
+                    <button class="btn-feedback good" onclick="sendFeedback(5)">👍 Good</button>
+                    <button class="btn-feedback neutral" onclick="sendFeedback(3)">😐 Neutral</button>
+                    <button class="btn-feedback bad" onclick="sendFeedback(1)">👎 Bad</button>
+                </div>
+            </div>
+            <div class="feedback-notes">
+                <label for="in-feedback-comments">Remarks (optional)</label>
+                <textarea id="in-feedback-comments" rows="2" placeholder="Add clinician remarks (e.g., missing risk factor, wrong emphasis, etc.)"></textarea>
+            </div>
+        </div>
+
+        <!-- Radar Chart -->
+        <div class="chart-section">
+            <h4>LIFESTYLE & ENVIRONMENT</h4>
+            <div class="chart-wrapper">
+                <canvas id="lifestyleChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

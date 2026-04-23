@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+phd_novel_model/data/patients.db
+P.hD.-Thesis/
+*.db
+*.zip
+*.pdf

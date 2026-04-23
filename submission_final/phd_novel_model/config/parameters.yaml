@@ -1,0 +1,37 @@
+simulation:
+  max_iterations: 1000
+  batch_size: 32
+  random_seed: 42
+model_params:
+  alpha: 0.1
+  beta: 0.9
+  gamma: 0.99
+  domain_boundaries:
+  - -10
+  - 10
+data:
+  input_path: data/raw/input_data_placeholder.csv
+  output_path: data/processed/
+  insulin_sequence_path: data/raw/insulin_sequence.fasta
+  knowledge_base_path: data/research_proposal/
+rag:
+  model_name: gpt-3.5-turbo
+  embedding_model: text-embedding-ada-002
+  chunk_size: 1000
+  chunk_overlap: 200
+insulin_analysis:
+  motifs:
+  - TATA
+  - ATG
+  - TAG
+fusion:
+  method: weighted_average
+  weights:
+    genomic: 1.0
+    phenotypic: 0.0
+    interaction: 0.35157218527942147
+    bias: -4.024440682703115
+  temperature: 1.0
+  clip_eps: 0.0001
+  min_score: 0.02
+  max_score: 0.98
