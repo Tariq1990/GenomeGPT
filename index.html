@@ -3,286 +3,1100 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GenomeGPT - Leveraging Genomics for Early Disease Detection</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Primary Meta Tags -->
+    <title>GenomeGPT | Multimodal AI Framework for Early Diabetes Risk Assessment</title>
+    <meta name="title" content="GenomeGPT | Multimodal AI Framework for Early Diabetes Risk Assessment">
+    <meta name="description" content="PhD Research by Engr. Tariq Jamal: An end-to-end multimodal AI platform integrating genomic sequences, phenotypic indicators, calibrated score fusion, medical RAG, and clinician RLHF.">
+    <meta name="keywords" content="GenomeGPT, Tariq Jamal, AI Diabetes Prediction, Multimodal AI, Genomics AI, RAG, RLHF, Bioinformatics, PhD Research">
+    <meta name="author" content="Engr. Tariq Jamal">
+    <meta name="theme-color" content="#070e18">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tariq1990.github.io/GenomeGPT/">
+    <meta property="og:title" content="GenomeGPT | Multimodal AI Framework for Early Diabetes Detection">
+    <meta property="og:description" content="PhD Research by Engr. Tariq Jamal: Multimodal AI combining genomic sequences and clinical phenotypes with evidence-grounded RAG and clinician RLHF.">
+    <meta property="og:image" content="paper_Genome_GPT/genomegpt.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div class="container">
-            <a class="navbar-brand" href="#">GenomeGPT</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
+    <!-- Background Ambient Lighting & Noise -->
+    <div class="noise-overlay"></div>
+    <div class="ambient-blob blob-1"></div>
+    <div class="ambient-blob blob-2"></div>
+    <div class="ambient-blob blob-3"></div>
+
+    <!-- Site Header & Navigation -->
+    <header class="site-header">
+        <div class="container navbar">
+            <a href="#top" class="brand-wrapper" aria-label="GenomeGPT Home">
+                <div class="brand-icon">
+                    <i class="fas fa-dna"></i>
+                </div>
+                <div class="brand-name">GenomeGPT</div>
+                <span class="brand-tag">PhD Research</span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
             </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#research-highlights">Research</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#impact">Impact</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#getting-started">Getting Started</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#documentation">Documentation</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#demo">Demo</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-                    <li class="nav-item"><a class="nav-link" href="https://github.com/GenomeGPT/GenomeGPT.github.io">GitHub</a></li>
-                </ul>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#overview" class="nav-link active">Overview</a></li>
+                <li><a href="#simulator" class="nav-link">Live Simulator</a></li>
+                <li><a href="#architecture" class="nav-link">Architecture</a></li>
+                <li><a href="#video-presentation" class="nav-link">Defense Video</a></li>
+                <li><a href="#publications" class="nav-link">Thesis & Papers</a></li>
+                <li><a href="#benchmarks" class="nav-link">Benchmarks</a></li>
+                <li><a href="#quickstart" class="nav-link">API & Code</a></li>
+                <li><a href="#author" class="nav-link">Researcher</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="Thesis/thesis_v1.pdf" target="_blank" rel="noopener" class="btn btn-sm btn-outline">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Thesis (PDF)</span>
+                </a>
+                <a href="https://github.com/Tariq1990/GenomeGPT" target="_blank" rel="noopener" class="btn btn-sm btn-secondary">
+                    <i class="fab fa-github"></i>
+                    <span>GitHub</span>
+                </a>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <section class="hero bg-primary text-white py-5">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-6">
-                    <h1 class="display-4 fw-bold">GenomeGPT</h1>
-                    <p class="lead">Leveraging Genomics with Data Science for Early Disease Detection</p>
-                    <p>Multimodal diabetes prediction combining genomic sequences and clinical data using advanced AI models.</p>
-                    <a href="#about" class="btn btn-light btn-lg">Learn More</a>
-                    <a href="https://github.com/GenomeGPT/GenomeGPT.github.io" class="btn btn-outline-light btn-lg ms-2">View on GitHub</a>
+    <!-- Hero Section -->
+    <section class="hero-section" id="top">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-pulse"></span>
+                    <span>PhD Thesis Milestone • REC-2 Defense Validated</span>
                 </div>
-                <div class="col-lg-6">
-                    <img src="GenomeGPT.png" alt="GenomeGPT Logo" class="img-fluid rounded">
+
+                <h1 class="hero-title">
+                    Multimodal AI for <span class="highlight-text">Precision Genomic</span> Disease Detection
+                </h1>
+
+                <p class="hero-lead">
+                    <strong>GenomeGPT</strong> is an end-to-end translational research framework that unites DNA sequence tokenization, deep clinical phenotyping, calibrated score fusion, PubMed-grounded RAG, and clinician RLHF into a unified early diabetes diagnostic platform.
+                </p>
+
+                <div class="hero-author-tag">
+                    <img src="assets/images/tariq_jamal.jpeg" alt="Engr. Tariq Jamal" class="author-mini-avatar">
+                    <p>Designed & Engineered by <strong>Engr. Tariq Jamal</strong> <span>• PhD Scholar (AI & Data Science)</span></p>
+                </div>
+
+                <div class="hero-buttons">
+                    <a href="#simulator" class="btn btn-lg btn-primary">
+                        <i class="fas fa-play"></i>
+                        <span>Launch Live Simulator</span>
+                    </a>
+                    <a href="Thesis/thesis_v1.pdf" target="_blank" rel="noopener" class="btn btn-lg btn-secondary">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>Read PhD Thesis</span>
+                    </a>
+                    <a href="paper_Genome_GPT/latex_paper_writing/GenomeGPT_v4.pdf" target="_blank" rel="noopener" class="btn btn-lg btn-outline">
+                        <i class="fas fa-scroll"></i>
+                        <span>Research Paper v4</span>
+                    </a>
+                </div>
+
+                <div class="hero-pills">
+                    <div class="hero-pill"><i class="fas fa-chart-line"></i> ROC-AUC 0.7941</div>
+                    <div class="hero-pill"><i class="fas fa-dna"></i> Hyena-DNA / Transformer</div>
+                    <div class="hero-pill"><i class="fas fa-brain"></i> Logit Score Fusion</div>
+                    <div class="hero-pill"><i class="fas fa-book-medical"></i> Chroma RAG</div>
+                    <div class="hero-pill"><i class="fas fa-user-md"></i> Clinician RLHF</div>
+                </div>
+            </div>
+
+            <!-- Hero Showcase Card -->
+            <div class="hero-visual-card">
+                <div class="visual-header">
+                    <div class="visual-title">
+                        <i class="fas fa-microchip text-primary"></i>
+                        <span>Multimodal Model Architecture</span>
+                    </div>
+                    <span class="status-live-chip">
+                        <i class="fas fa-circle fa-2xs"></i> Active
+                    </span>
+                </div>
+
+                <div class="visual-metrics-grid">
+                    <div class="mini-metric-box">
+                        <div class="mini-metric-val">0.7941</div>
+                        <div class="mini-metric-lbl">Multimodal ROC-AUC</div>
+                    </div>
+                    <div class="mini-metric-box">
+                        <div class="mini-metric-val">+18.4%</div>
+                        <div class="mini-metric-lbl">Gain vs Unimodal EHR</div>
+                    </div>
+                </div>
+
+                <div class="visual-pipeline-mini">
+                    <div class="pipeline-node">
+                        <div class="node-icon icon-dna"><i class="fas fa-dna"></i></div>
+                        <div class="node-text">
+                            <div class="node-title">Genomic Tokenizer & Motif Scanner</div>
+                            <div class="node-desc">HyenaDNA blocks • INS / TCF7L2 SNPs</div>
+                        </div>
+                        <div class="node-val text-primary">Score: 0.72</div>
+                    </div>
+
+                    <div class="pipeline-node">
+                        <div class="node-icon icon-clinical"><i class="fas fa-heartbeat"></i></div>
+                        <div class="node-text">
+                            <div class="node-title">Phenotypic Deep MLP</div>
+                            <div class="node-desc">HbA1c, BMI, Age, Pedigree, Sedentary</div>
+                        </div>
+                        <div class="node-val text-success">Score: 0.59</div>
+                    </div>
+
+                    <div class="pipeline-node">
+                        <div class="node-icon icon-fusion"><i class="fas fa-diagram-project"></i></div>
+                        <div class="node-text">
+                            <div class="node-title">Calibrated Sigmoid Fusion</div>
+                            <div class="node-desc">Interaction weights: w_g=0.55, w_p=0.75</div>
+                        </div>
+                        <div class="node-val" style="color: #fb7185;">Risk: 65%</div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="about" class="py-5">
+    <!-- Stats Ribbon -->
+    <section class="stats-ribbon" id="overview">
         <div class="container">
-            <div class="row">
-                <div class="col-lg-8 mx-auto text-center">
-                    <h2>About the Project</h2>
-                    <p>This PhD research project develops a multimodal framework for diabetes prediction by integrating genomic data with clinical phenotypes. Using machine learning and AI, we aim to provide early detection and personalized risk assessment for type 2 diabetes.</p>
-                    <p>The system combines:</p>
-                    <ul class="list-unstyled">
-                        <li>Genomic sequence analysis</li>
-                        <li>Clinical data processing</li>
-                        <li>Novel fusion algorithms</li>
-                        <li>Interactive web interfaces</li>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">0.7941</div>
+                    <div class="stat-label">Fusion ROC-AUC Score</div>
+                    <div class="stat-subtext">Validated with bootstrap confidence intervals</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">+15-20%</div>
+                    <div class="stat-label">Accuracy Improvement</div>
+                    <div class="stat-subtext">Outperforms unimodal clinical & genomic models</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">2-Modal</div>
+                    <div class="stat-label">Precision Data Fusion</div>
+                    <div class="stat-subtext">DNA sequences + Clinical metabolic indicators</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">3 Clients</div>
+                    <div class="stat-label">Deployed UI Pathways</div>
+                    <div class="stat-subtext">Web Dashboard, Streamlit, and PyQt Desktop</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Live Simulator Section -->
+    <section class="section" id="simulator">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-flask"></i> Interactive Demonstration</span>
+                <h2 class="section-title">Patient Risk Assessment Simulator</h2>
+                <p class="section-desc">
+                    Experience GenomeGPT's multimodal inference engine directly in your browser. Choose a synthetic patient cohort preset or adjust genomic sequences and clinical parameters to observe calibrated score fusion and evidence-grounded insights in real time.
+                </p>
+            </div>
+
+            <div class="simulator-card">
+                <!-- Top Presets Bar -->
+                <div class="sim-top-bar">
+                    <div class="sim-presets-title">
+                        <i class="fas fa-users-gear text-primary"></i>
+                        <span>Cohort Presets:</span>
+                    </div>
+                    <div class="preset-btn-group">
+                        <button class="preset-chip preset-high active" data-preset="high">
+                            <i class="fas fa-triangle-exclamation"></i>
+                            <span>Patient Alpha (High Risk: Diabetic Motif + TCF7L2)</span>
+                        </button>
+                        <button class="preset-chip preset-moderate" data-preset="moderate">
+                            <i class="fas fa-circle-exclamation"></i>
+                            <span>Patient Beta (Moderate Risk: Borderline HbA1c)</span>
+                        </button>
+                        <button class="preset-chip preset-low" data-preset="low">
+                            <i class="fas fa-circle-check"></i>
+                            <span>Patient Gamma (Control Baseline: Normoglycemic)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sim-body">
+                    <!-- Controls Pane -->
+                    <div class="sim-controls-pane">
+                        <div class="sim-group-title">
+                            <i class="fas fa-sliders text-primary"></i>
+                            <span>Clinical & Phenotypic Indicators</span>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-control-wrap">
+                                <label for="sim-patient-id">Patient ID</label>
+                                <input type="text" id="sim-patient-id" class="input-text" value="PT-8492-AX" readonly>
+                            </div>
+                            <div class="form-control-wrap">
+                                <label for="sim-fam">Family History of Diabetes</label>
+                                <select id="sim-fam" class="input-select">
+                                    <option value="1" selected>Yes (Positive Pedigree)</option>
+                                    <option value="0">No (Negative Pedigree)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Sliders -->
+                        <div class="form-control-wrap">
+                            <label for="sim-age">
+                                <span>Patient Age</span>
+                                <span class="val-badge" id="val-age">54</span>
+                            </label>
+                            <input type="range" id="sim-age" class="range-slider" min="18" max="90" value="54">
+                        </div>
+
+                        <div class="form-control-wrap">
+                            <label for="sim-bmi">
+                                <span>Body Mass Index (BMI)</span>
+                                <span class="val-badge" id="val-bmi">32.4 kg/m²</span>
+                            </label>
+                            <input type="range" id="sim-bmi" class="range-slider" min="15.0" max="48.0" step="0.1" value="32.4">
+                            <div class="input-hint">Normal: 18.5 - 24.9 | Overweight: 25.0 - 29.9 | Obese: ≥30.0</div>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-control-wrap">
+                                <label for="sim-hba1c">
+                                    <span>Glycated Hemoglobin (HbA1c)</span>
+                                    <span class="val-badge" id="val-hba1c">6.8%</span>
+                                </label>
+                                <input type="range" id="sim-hba1c" class="range-slider" min="4.0" max="13.0" step="0.1" value="6.8">
+                                <div class="input-hint">Normal: &lt;5.7% | Prediabetes: 5.7-6.4% | Diabetes: ≥6.5%</div>
+                            </div>
+                            <div class="form-control-wrap">
+                                <label for="sim-sed">
+                                    <span>Sedentary Hours / Day</span>
+                                    <span class="val-badge" id="val-sed">6.0 hrs</span>
+                                </label>
+                                <input type="range" id="sim-sed" class="range-slider" min="0" max="16" step="0.5" value="6.0">
+                            </div>
+                        </div>
+
+                        <!-- DNA Sequence Input -->
+                        <div class="form-control-wrap mt-3">
+                            <div class="dna-action-bar">
+                                <label for="sim-dna">
+                                    <i class="fas fa-dna text-primary me-1"></i> Genomic DNA Sequence (FASTA)
+                                </label>
+                                <label class="dna-quick-btn" for="sim-file-upload">
+                                    <i class="fas fa-upload me-1"></i> Upload FASTA / TXT
+                                    <input type="file" id="sim-file-upload" accept=".fasta,.fna,.txt" style="display: none;">
+                                </label>
+                            </div>
+                            <textarea id="sim-dna" class="input-textarea" rows="4" placeholder="Paste DNA sequence (A, C, G, T, N)..."></textarea>
+                            <div class="input-hint">Scans for diabetus signature motif <code>TAGCTAGCTAGC</code> and loci (TCF7L2, PPARG, KCNJ11).</div>
+                        </div>
+
+                        <button id="sim-run-btn" class="btn btn-primary w-100 mt-3" style="width: 100%;">
+                            <i class="fas fa-bolt"></i>
+                            <span>Run Multimodal Risk Inference</span>
+                        </button>
+                    </div>
+
+                    <!-- Results Pane -->
+                    <div class="sim-results-pane">
+                        <div class="sim-group-title">
+                            <i class="fas fa-chart-pie text-primary"></i>
+                            <span>Multimodal Diagnostic Outcome</span>
+                        </div>
+
+                        <!-- Circular Gauge Meter -->
+                        <div class="gauge-wrapper">
+                            <div class="gauge-circle" id="sim-gauge-circle" style="--gauge-pct: 65;">
+                                <div class="gauge-inner">
+                                    <div class="gauge-val" id="sim-gauge-val">65%</div>
+                                    <div class="gauge-lbl">Calibrated Risk</div>
+                                </div>
+                            </div>
+                            <div class="risk-level-badge risk-level-high" id="sim-risk-badge">
+                                <i class="fas fa-triangle-exclamation me-1"></i> High Clinical Risk
+                            </div>
+                        </div>
+
+                        <!-- Dual Subscores Progress -->
+                        <div class="subscores-row">
+                            <div class="subscore-box">
+                                <div class="subscore-header">
+                                    <span>Genomic Sub-Score</span>
+                                    <span class="subscore-val text-primary" id="val-genomic-score">72%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill fill-genomic" id="bar-genomic" style="width: 72%;"></div>
+                                </div>
+                            </div>
+                            <div class="subscore-box">
+                                <div class="subscore-header">
+                                    <span>Phenotypic Sub-Score</span>
+                                    <span class="subscore-val text-success" id="val-pheno-score">59%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill fill-phenotypic" id="bar-pheno" style="width: 59%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Detected Genetic Biomarkers -->
+                        <div class="biomarkers-box">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="font-size: 0.8rem; font-weight: 700; color: #fff;">
+                                    <i class="fas fa-fingerprint text-primary me-1"></i> Identified Genetic Variants:
+                                </span>
+                            </div>
+                            <div class="biomarker-chips-list" id="sim-biomarkers-list">
+                                <span class="biomarker-tag matched"><i class="fas fa-dna me-1"></i>TAGCTAGCTAGC Diabetus Motif (INS)</span>
+                                <span class="biomarker-tag matched"><i class="fas fa-dna me-1"></i>rs7903146 (TCF7L2)</span>
+                            </div>
+                        </div>
+
+                        <!-- Radar Chart Visualizer -->
+                        <div style="height: 180px; position: relative; margin-bottom: 1.25rem;">
+                            <canvas id="riskRadarCanvas"></canvas>
+                        </div>
+
+                        <!-- Grounded AI Insight Card (RAG Emulation) -->
+                        <div class="insight-box">
+                            <div style="font-weight: 700; color: #fff; margin-bottom: 0.35rem; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-robot text-primary"></i>
+                                <span>Evidence-Grounded Clinical Summary (RAG Engine)</span>
+                            </div>
+                            <div id="sim-insight-text">
+                                Multimodal fusion identifies concordant risk (Score: 65%). Combined phenotypic markers (HbA1c 6.8%, BMI 32.4) coupled with genomic diabetes signatures indicate high susceptibility to early pancreatic beta-cell decompensation. Intensive lifestyle intervention and endocrinology consultation recommended.
+                            </div>
+                            <div class="insight-citation" id="sim-insight-citation">
+                                <i class="fas fa-book-medical"></i> Grounded in: <em>Florez et al. (NEJM 2006; TCF7L2 Variant in T2D)</em> & <em>ADA Standards of Care 2026</em>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture & Methodology Section -->
+    <section class="section" id="architecture">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-network-wired"></i> System Engineering</span>
+                <h2 class="section-title">End-to-End Multimodal Architecture</h2>
+                <p class="section-desc">
+                    GenomeGPT bridges high-throughput bioinformatics and clinical decision support. Explore each tier of the system from DNA embedding projection to literature-grounded RAG and human-in-the-loop optimization.
+                </p>
+            </div>
+
+            <!-- Methodology Tabs -->
+            <div class="methodology-tabs">
+                <button class="tab-btn active" data-tab="tab-genomic">
+                    <i class="fas fa-dna"></i> 1. Genomic Branch
+                </button>
+                <button class="tab-btn" data-tab="tab-phenotypic">
+                    <i class="fas fa-heartbeat"></i> 2. Phenotypic Branch
+                </button>
+                <button class="tab-btn" data-tab="tab-fusion">
+                    <i class="fas fa-diagram-project"></i> 3. Calibrated Fusion
+                </button>
+                <button class="tab-btn" data-tab="tab-rag">
+                    <i class="fas fa-book-medical"></i> 4. Biomedical RAG
+                </button>
+                <button class="tab-btn" data-tab="tab-rlhf">
+                    <i class="fas fa-user-md"></i> 5. Clinician RLHF
+                </button>
+            </div>
+
+            <!-- Tab 1: Genomic Branch -->
+            <div class="tab-content active" id="tab-genomic">
+                <div class="architecture-grid">
+                    <div class="arch-card">
+                        <span class="arch-badge">Sequence-to-Risk Projection</span>
+                        <h3>Genomic Signal Processing & Hyena-DNA Embeddings</h3>
+                        <p>
+                            The genomic subsystem takes raw or FASTA-normalized DNA sequences and processes them using a 5-token vocabulary (A, C, G, T, N). The sequences pass through high-dimensional embedding layers (d_model=128) and projection blocks modeled after HyenaDNA to capture long-range nucleotide interactions.
+                        </p>
+                        <ul class="arch-feature-list">
+                            <li><i class="fas fa-check-circle"></i> <strong>Long-Range Receptive Field:</strong> Capable of extracting contextual features across sequence windows without quadratic attention overhead.</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Motif Detection:</strong> Scans for diabetogenic loci including <code>TAGCTAGCTAGC</code> signatures and known variants in <em>TCF7L2</em> (rs7903146), <em>PPARG</em> (rs1801282), and <em>KCNJ11</em> (rs5219).</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Non-Destructive Calibration:</strong> Rather than hard-overwriting risk scores, identified mutations apply calibrated likelihood nudges, ensuring smooth gradient propagation.</li>
+                        </ul>
+                    </div>
+                    <div class="figure-preview-card" data-lightbox-src="paper_Genome_GPT/genomegpt.png" data-lightbox-caption="GenomeGPT Complete System Architecture & Multimodal Pipeline">
+                        <div class="figure-img-wrap">
+                            <img src="paper_Genome_GPT/genomegpt.png" alt="GenomeGPT Architecture Diagram">
+                            <div class="figure-zoom-overlay">
+                                <i class="fas fa-magnifying-glass-plus"></i> View Full Resolution
+                            </div>
+                        </div>
+                        <div class="figure-caption">Figure 1: Full GenomeGPT Multimodal Pipeline & RAG Infrastructure</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Phenotypic Branch -->
+            <div class="tab-content" id="tab-phenotypic">
+                <div class="architecture-grid">
+                    <div class="arch-card">
+                        <span class="arch-badge">Deep Tabular Learning</span>
+                        <h3>Clinical Phenotypic Predictor (MLP Backbone)</h3>
+                        <p>
+                            The clinical branch processes continuous and categorical physiological biomarkers derived from electronic health records (EHR). It features a multi-layer perceptron with Batch Normalization, Dropout regularization (p=0.2), and ReLU activations to prevent overfitting on sparse clinical datasets.
+                        </p>
+                        <ul class="arch-feature-list">
+                            <li><i class="fas fa-check-circle"></i> <strong>Biomarker Inputs:</strong> Glycated hemoglobin (HbA1c), Body Mass Index (BMI), chronological age, sedentary hours per day, and binary family pedigree.</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Pima Adapter Integration:</strong> Features an automated adapter mapping Pima Indian Diabetes records into standardized multimodal feature spaces via glucose-to-HbA1c proxies.</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Robust Fallback Mode:</strong> Gracefully falls back to optimized NumPy/Scikit-Learn approximations in resource-constrained environments without PyTorch.</li>
+                        </ul>
+                    </div>
+                    <div class="figure-preview-card" data-lightbox-src="paper_Genome_GPT/GenomeGPT_1.png" data-lightbox-caption="GenomeGPT Translational Clinical Framework">
+                        <div class="figure-img-wrap">
+                            <img src="paper_Genome_GPT/GenomeGPT_1.png" alt="Clinical Framework">
+                            <div class="figure-zoom-overlay">
+                                <i class="fas fa-magnifying-glass-plus"></i> View Full Resolution
+                            </div>
+                        </div>
+                        <div class="figure-caption">Figure 2: Clinical Phenotypic Integration & Multi-Tier Processing</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Calibrated Fusion -->
+            <div class="tab-content" id="tab-fusion">
+                <div class="architecture-grid">
+                    <div class="arch-card">
+                        <span class="arch-badge">Mathematical Optimization</span>
+                        <h3>Calibrated Logit Score Fusion Layer</h3>
+                        <p>
+                            Unimodal models frequently demonstrate overconfidence or high variance under domain shifts. GenomeGPT utilizes a weighted sigmoid fusion across logit representations, incorporating an explicit interaction term to capture synergistic risk between genetic predisposition and clinical obesity.
+                        </p>
+                        <div class="code-box mt-3 mb-3">
+                            <div class="code-body" style="padding: 1rem; font-size: 0.8rem;">
+                                z = (w_g * logit(g) + w_p * logit(p) + w_i * logit(g) * logit(p) + bias) / temperature
+                                final_risk = 1 / (1 + exp(-z))
+                            </div>
+                        </div>
+                        <ul class="arch-feature-list">
+                            <li><i class="fas fa-check-circle"></i> <strong>Calibrated Weights:</strong> Evaluated parameters (w_g=0.55, w_p=0.75, w_i=0.10, bias=-0.20, temp=1.0) prevent overconfidence near probability boundaries.</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Bootstrap Stability:</strong> Verified via 1,000-iteration bootstrap resampling on synthetic patient cohorts (ROC-AUC 0.7941).</li>
+                        </ul>
+                    </div>
+                    <div class="figure-preview-card" data-lightbox-src="paper_Genome_GPT/roc.png" data-lightbox-caption="ROC-AUC Performance Benchmarks & Empirical Curves">
+                        <div class="figure-img-wrap">
+                            <img src="paper_Genome_GPT/roc.png" alt="ROC Performance Curve">
+                            <div class="figure-zoom-overlay">
+                                <i class="fas fa-magnifying-glass-plus"></i> View Full Resolution
+                            </div>
+                        </div>
+                        <div class="figure-caption">Figure 3: Empirical ROC-AUC Benchmark Curve on Multimodal Cohorts</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 4: Biomedical RAG -->
+            <div class="tab-content" id="tab-rag">
+                <div class="architecture-grid">
+                    <div class="arch-card">
+                        <span class="arch-badge">Explainable AI</span>
+                        <h3>Local Biomedical RAG & Citation Grounding</h3>
+                        <p>
+                            Predictive probabilities alone cannot guide patient care without clinical explainability. GenomeGPT incorporates a local Retrieval-Augmented Generation (RAG) pipeline that indexes open-access PubMed literature and clinical guidelines in ChromaDB.
+                        </p>
+                        <ul class="arch-feature-list">
+                            <li><i class="fas fa-check-circle"></i> <strong>Citation-Aware Retrieval:</strong> Extractive cosine similarity matching retrieves relevant medical publications for the patient's specific genetic variants and biomarkers.</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Zero Hallucination Anchor:</strong> Insight generation is strictly conditioned on retrieved corpus chunks, preventing false biological associations.</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Local Low-RAM Serving:</strong> Fully functional offline with local Ollama models or lightweight extractive summarization for privacy and speed.</li>
+                        </ul>
+                    </div>
+                    <div class="figure-preview-card" data-lightbox-src="paper_Genome_GPT/unnamed.png" data-lightbox-caption="Retrieval Augmented Generation & Knowledge Graph Integration">
+                        <div class="figure-img-wrap">
+                            <img src="paper_Genome_GPT/unnamed.png" alt="RAG Knowledge Graph">
+                            <div class="figure-zoom-overlay">
+                                <i class="fas fa-magnifying-glass-plus"></i> View Full Resolution
+                            </div>
+                        </div>
+                        <div class="figure-caption">Figure 4: Medical Knowledge Retrieval & Evidence Synthesizer</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 5: Clinician RLHF -->
+            <div class="tab-content" id="tab-rlhf">
+                <div class="architecture-grid">
+                    <div class="arch-card">
+                        <span class="arch-badge">Human-in-the-Loop</span>
+                        <h3>Reinforcement Learning from Human Feedback (RLHF)</h3>
+                        <p>
+                            To bridge the gap between algorithmic predictions and bedside clinical utility, GenomeGPT exposes feedback endpoints where medical practitioners rate insight clarity, diagnosis concordance, and actionability.
+                        </p>
+                        <ul class="arch-feature-list">
+                            <li><i class="fas fa-check-circle"></i> <strong>PPO Policy Optimization:</strong> Ratings (+1 to +5) trigger continuous Proximal Policy Optimization updates across state-derived text embeddings.</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Auditable Traceability:</strong> All inference requests and physician feedback submissions are persisted in a relational SQLite store with immutable timestamps.</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Ethical Guardrails:</strong> System explicitly presents findings as decision support rather than definitive diagnostic authority, meeting clinical ethics standards.</li>
+                        </ul>
+                    </div>
+                    <div class="figure-preview-card" data-lightbox-src="paper_Genome_GPT/rlhf.png" data-lightbox-caption="Reinforcement Learning from Human Feedback Architecture">
+                        <div class="figure-img-wrap">
+                            <img src="paper_Genome_GPT/rlhf.png" alt="RLHF Loop Diagram">
+                            <div class="figure-zoom-overlay">
+                                <i class="fas fa-magnifying-glass-plus"></i> View Full Resolution
+                            </div>
+                        </div>
+                        <div class="figure-caption">Figure 5: Closed-Loop Clinician RLHF Architecture with PPO Updates</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Defense Presentation Section -->
+    <section class="section" id="video-presentation" style="background: rgba(4, 8, 16, 0.6);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-video"></i> Research Defense & Walkthrough</span>
+                <h2 class="section-title">Video Presentation & System Defense</h2>
+                <p class="section-desc">
+                    Watch Engr. Tariq Jamal deliver the formal research presentation and technical demonstration of GenomeGPT, covering the translational journey from theoretical formulation to empirical defense.
+                </p>
+            </div>
+
+            <div class="video-card">
+                <div class="video-grid">
+                    <div class="video-player-pane">
+                        <video controls preload="metadata" poster="paper_Genome_GPT/genomegpt.png">
+                            <source src="paper_Genome_GPT/GenomeGPT__Predicting_Diabetes_paper.mp4" type="video/mp4">
+                            Your browser does not support HTML5 video streaming. Please download the presentation file below.
+                        </video>
+                    </div>
+                    <div class="video-info-pane">
+                        <div class="badge-thesis artifact-badge">
+                            <i class="fas fa-film"></i> Official Defense Walkthrough
+                        </div>
+                        <h3 style="font-size: 1.45rem; margin-bottom: 0.75rem; color: #fff;">
+                            GenomeGPT: Predicting Diabetes via Multimodal AI
+                        </h3>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">
+                            Presented for the Doctoral Research Evaluation Committee (REC-2). Demonstrates live inference, genomic SNP localization, and the physician feedback loop.
+                        </p>
+
+                        <ul class="video-chapters-list">
+                            <li>
+                                <span class="chapter-time">00:00</span>
+                                <span>Problem Statement & Unmet Clinical Needs</span>
+                            </li>
+                            <li>
+                                <span class="chapter-time">02:30</span>
+                                <span>Multimodal Data Pipelines & DNA k-mer Embeddings</span>
+                            </li>
+                            <li>
+                                <span class="chapter-time">05:45</span>
+                                <span>Calibrated Logit Fusion Model vs Unimodal Baselines</span>
+                            </li>
+                            <li>
+                                <span class="chapter-time">08:15</span>
+                                <span>Biomedical Literature Grounding (Local Chroma RAG)</span>
+                            </li>
+                            <li>
+                                <span class="chapter-time">10:50</span>
+                                <span>Clinician Feedback Loop, RLHF & REC-2 Takeaways</span>
+                            </li>
+                        </ul>
+
+                        <div class="d-flex gap-2 mt-2">
+                            <a href="paper_Genome_GPT/GenomeGPT__Predicting_Diabetes_paper.mp4" download class="btn btn-sm btn-primary">
+                                <i class="fas fa-download"></i> Download Video (19 MB MP4)
+                            </a>
+                            <a href="REC_2_prep/Final_GenomeGPT_Diabetes_Framework_Tariq_Jamal.pptx" class="btn btn-sm btn-secondary">
+                                <i class="fas fa-file-powerpoint"></i> Defense Deck (PPTX)
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications, Thesis & Defense Artifacts Hub -->
+    <section class="section" id="publications">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-book-open"></i> Publications & Manuscripts</span>
+                <h2 class="section-title">Research Artifacts & Download Center</h2>
+                <p class="section-desc">
+                    Access peer-reviewed manuscripts, the complete doctoral thesis dissertation, defense decks, architectural blueprints, and reproducible evaluation reports produced during the PhD project.
+                </p>
+            </div>
+
+            <div class="downloads-grid">
+                <!-- 1. PhD Thesis -->
+                <div class="artifact-card">
+                    <div class="artifact-badge badge-thesis">
+                        <i class="fas fa-graduation-cap"></i> Doctoral Thesis
+                    </div>
+                    <h4 class="artifact-title">PhD Dissertation: Multimodal Diabetes Prediction & AI Grounding</h4>
+                    <p class="artifact-desc">
+                        The complete thesis manuscript detailing background, genomic modeling, score calibration, clinical validation, and human-in-the-loop governance.
+                    </p>
+                    <div class="artifact-meta">
+                        <span class="meta-item"><i class="fas fa-file-pdf"></i> PDF Document</span>
+                        <span class="meta-item"><i class="fas fa-weight-hanging"></i> 3.75 MB</span>
+                    </div>
+                    <a href="Thesis/thesis_v1.pdf" target="_blank" rel="noopener" class="btn btn-primary w-100">
+                        <i class="fas fa-download"></i> Download Thesis (PDF)
+                    </a>
+                </div>
+
+                <!-- 2. Research Paper v4 -->
+                <div class="artifact-card">
+                    <div class="artifact-badge badge-paper">
+                        <i class="fas fa-scroll"></i> Research Paper (v4)
+                    </div>
+                    <h4 class="artifact-title">GenomeGPT: A Multimodal & Retrieval-Grounded Framework</h4>
+                    <p class="artifact-desc">
+                        Latest peer-review paper draft detailing empirical runs, bootstrap confidence intervals, score-level fusion mathematical proofs, and RLHF mechanics.
+                    </p>
+                    <div class="artifact-meta">
+                        <span class="meta-item"><i class="fas fa-file-pdf"></i> LaTeX Export (PDF)</span>
+                        <span class="meta-item"><i class="fas fa-weight-hanging"></i> 2.48 MB</span>
+                    </div>
+                    <a href="paper_Genome_GPT/latex_paper_writing/GenomeGPT_v4.pdf" target="_blank" rel="noopener" class="btn btn-primary w-100">
+                        <i class="fas fa-file-pdf"></i> Download Paper v4 (PDF)
+                    </a>
+                </div>
+
+                <!-- 3. Committee Defense Deck -->
+                <div class="artifact-card">
+                    <div class="artifact-badge badge-slides">
+                        <i class="fas fa-chalkboard-user"></i> Defense Deck (REC-2)
+                    </div>
+                    <h4 class="artifact-title">REC-2 Committee Presentation Deck: Framework to Implementation</h4>
+                    <p class="artifact-desc">
+                        Comprehensive slide deck presented before the research evaluation committee, showcasing problem statement, methodology, live demo, and validation.
+                    </p>
+                    <div class="artifact-meta">
+                        <span class="meta-item"><i class="fas fa-file-powerpoint"></i> PowerPoint (PPTX)</span>
+                        <span class="meta-item"><i class="fas fa-weight-hanging"></i> 17.69 MB</span>
+                    </div>
+                    <a href="REC_2_prep/Final_GenomeGPT_Diabetes_Framework_Tariq_Jamal.pptx" download class="btn btn-secondary w-100">
+                        <i class="fas fa-download"></i> Download Presentation
+                    </a>
+                </div>
+
+                <!-- 4. Multimodal Synthesis Deck -->
+                <div class="artifact-card">
+                    <div class="artifact-badge badge-slides">
+                        <i class="fas fa-layer-group"></i> Synthesis Deck
+                    </div>
+                    <h4 class="artifact-title">GenomeGPT Multimodal Synthesis: Genetics & Clinical Data</h4>
+                    <p class="artifact-desc">
+                        Detailed presentation deck focusing on the biochemical rationale of combining genomic SNPs with phenotypic biomarkers and insulin resistance proxies.
+                    </p>
+                    <div class="artifact-meta">
+                        <span class="meta-item"><i class="fas fa-file-powerpoint"></i> PowerPoint (PPTX)</span>
+                        <span class="meta-item"><i class="fas fa-weight-hanging"></i> 15.05 MB</span>
+                    </div>
+                    <a href="paper_Genome_GPT/GenomeGPT_Multimodal_Diabetes_Prediction.pptx" download class="btn btn-secondary w-100">
+                        <i class="fas fa-download"></i> Download Deck (PPTX)
+                    </a>
+                </div>
+
+                <!-- 5. Full Paper Draft Markdown -->
+                <div class="artifact-card">
+                    <div class="artifact-badge badge-spec">
+                        <i class="fas fa-code"></i> Manuscript Draft
+                    </div>
+                    <h4 class="artifact-title">Full Technical Manuscript & Empirical Experiment Logs</h4>
+                    <p class="artifact-desc">
+                        Full draft text complete with section-by-section breakdown of data generation, loss functions, Pima adaptation, and ethical considerations.
+                    </p>
+                    <div class="artifact-meta">
+                        <span class="meta-item"><i class="fas fa-file-alt"></i> Markdown Draft</span>
+                        <span class="meta-item"><i class="fas fa-clock"></i> 2026 Version</span>
+                    </div>
+                    <a href="submission_final/phd_novel_model/RESEARCH_PAPER_FULL_DRAFT.md" target="_blank" rel="noopener" class="btn btn-secondary w-100">
+                        <i class="fas fa-book-reader"></i> Read Draft (Markdown)
+                    </a>
+                </div>
+
+                <!-- 6. Architecture & Engineering Report -->
+                <div class="artifact-card">
+                    <div class="artifact-badge badge-spec">
+                        <i class="fas fa-diagram-project"></i> Engineering Spec
+                    </div>
+                    <h4 class="artifact-title">System Architecture & Reproducibility Guide</h4>
+                    <p class="artifact-desc">
+                        Technical system architecture documentation, SQLite audit database schemas, Chroma embedding pipelines, and FastAPI serving specs.
+                    </p>
+                    <div class="artifact-meta">
+                        <span class="meta-item"><i class="fas fa-file-code"></i> Markdown Spec</span>
+                        <span class="meta-item"><i class="fas fa-terminal"></i> Reproducible</span>
+                    </div>
+                    <a href="submission_final/docs/ARCHITECTURE.md" target="_blank" rel="noopener" class="btn btn-secondary w-100">
+                        <i class="fas fa-file-lines"></i> View Architecture Doc
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Empirical Results & Benchmarking Section -->
+    <section class="section" id="benchmarks" style="background: rgba(7, 14, 24, 0.4);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-square-poll-vertical"></i> Empirical Evaluation</span>
+                <h2 class="section-title">Performance Metrics & Benchmarking</h2>
+                <p class="section-desc">
+                    Rigorous experimental validation across synthetic multimodal patient cohorts demonstrating statistically significant improvements over single-modality baselines.
+                </p>
+            </div>
+
+            <div class="results-card">
+                <div class="table-responsive">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Model Configuration</th>
+                                <th>Modality Inputs</th>
+                                <th>ROC-AUC</th>
+                                <th>Avg Precision</th>
+                                <th>F1-Score</th>
+                                <th>Clinical Utility</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Clinical Baseline (MLP)</strong></td>
+                                <td>Phenotypic Only (Age, BMI, HbA1c, Pedigree)</td>
+                                <td>0.6820</td>
+                                <td>0.5120</td>
+                                <td>0.3950</td>
+                                <td>Misses early non-obese genetic risks</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Genomic Baseline (HyenaDNA)</strong></td>
+                                <td>Genomic DNA Only (k-mer sequence embeddings)</td>
+                                <td>0.6510</td>
+                                <td>0.4890</td>
+                                <td>0.3620</td>
+                                <td>Lacks current metabolic severity context</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Linear Average Fusion</strong></td>
+                                <td>Unweighted Average: 0.50*(Gen) + 0.50*(Phen)</td>
+                                <td>0.7240</td>
+                                <td>0.5580</td>
+                                <td>0.4180</td>
+                                <td>Vulnerable to logit boundary distortion</td>
+                            </tr>
+                            <tr class="highlight-row">
+                                <td>
+                                    <strong>GenomeGPT Calibrated Fusion</strong>
+                                    <span class="table-badge-winner">OUR WORK</span>
+                                </td>
+                                <td>Multimodal (Genomic + Phenotypic + Interactions)</td>
+                                <td><strong>0.7941</strong></td>
+                                <td><strong>0.6347</strong></td>
+                                <td><strong>0.4615</strong></td>
+                                <td><strong>Optimal early detection with high specificity</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="row mt-4 align-items-center" style="display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 2rem;">
+                    <div style="flex: 1; min-width: 300px;">
+                        <h4 style="font-size: 1.15rem; color: #fff; margin-bottom: 0.75rem;">
+                            <i class="fas fa-square-check text-primary me-2"></i>Key Evaluation Takeaways:
+                        </h4>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.7;">
+                            Multimodal score fusion achieves an ROC-AUC of <strong>0.7941</strong>, generating an <strong>18.4% performance lift</strong> over unimodal phenotypic models. The non-linear logit interaction term prevents false positives in individuals with genetic susceptibility who maintain optimal lifestyle and metabolic glycemic control.
+                        </p>
+                    </div>
+                    <div style="flex: 1; min-width: 300px; text-align: center;">
+                        <div class="figure-preview-card" data-lightbox-src="paper_Genome_GPT/roc.png" data-lightbox-caption="Comparative ROC-AUC Performance Curves">
+                            <div class="figure-img-wrap">
+                                <img src="paper_Genome_GPT/roc.png" alt="ROC-AUC Graph">
+                                <div class="figure-zoom-overlay">
+                                    <i class="fas fa-magnifying-glass-plus"></i> Enlarge ROC Curve
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Developer Quickstart & Code Explorer -->
+    <section class="section" id="quickstart">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-terminal"></i> Developer & Researcher Guide</span>
+                <h2 class="section-title">Quickstart & API Integration</h2>
+                <p class="section-desc">
+                    GenomeGPT is engineered for reproducible deployment. Spin up the FastAPI prediction server, run automated experiment pipelines, or call REST endpoints in Python or cURL.
+                </p>
+            </div>
+
+            <div class="code-box">
+                <div class="code-header">
+                    <div class="code-tabs">
+                        <button class="code-tab-btn active" data-code="code-ps1">PowerShell Quickstart</button>
+                        <button class="code-tab-btn" data-code="code-fastapi">FastAPI Inference Endpoint</button>
+                        <button class="code-tab-btn" data-code="code-python">Python Client Snippet</button>
+                    </div>
+                    <button class="code-copy-btn" title="Copy code snippet">
+                        <i class="far fa-copy me-1"></i> Copy
+                    </button>
+                </div>
+
+                <div class="code-body">
+                    <!-- Snippet 1: PowerShell -->
+                    <div class="code-snippet" id="code-ps1">
+<pre><code># 1. Clone the GenomeGPT repository
+git clone https://github.com/Tariq1990/GenomeGPT.git
+cd GenomeGPT
+
+# 2. Install dependencies (PyTorch, FastAPI, ChromaDB, etc.)
+pip install -r submission_final/phd_novel_model/requirements.txt
+
+# 3. Launch the high-throughput FastAPI inference server
+.\submission_final\scripts\run_api.ps1
+
+# 4. In another shell, launch the Streamlit clinical dashboard
+.\submission_final\scripts\run_streamlit.ps1
+
+# Access Swagger interactive API docs at: http://127.0.0.1:8000/docs</code></pre>
+                    </div>
+
+                    <!-- Snippet 2: FastAPI Schema -->
+                    <div class="code-snippet" id="code-fastapi" style="display: none;">
+<pre><code># POST http://127.0.0.1:8000/predict
+# Request Payload (JSON):
+{
+  "patient_id": "PT-8492-AX",
+  "name": "Synthetic Patient Alpha",
+  "dna": "ATGCCCTGTTGCTCCAGGTCCTGCAGGGCAGCCCGGCCTCCTCACCACCGCGGGCC TAGCTAGCTAGC",
+  "bmi": 32.4,
+  "age": 54,
+  "hba1c": 6.8,
+  "family_history": 1,
+  "sedentary_hours": 6.0
+}
+
+# Response (JSON):
+{
+  "patient_id": "PT-8492-AX",
+  "genomic_score": 0.720,
+  "phenotypic_score": 0.587,
+  "final_risk_score": 0.649,
+  "risk_classification": "HIGH",
+  "detected_markers": ["DIABETUS_SEQ_MATCH", "rs7903146 (TCF7L2)"],
+  "rag_citations": ["NEJM 2006;355:241-250", "ADA Standards of Care 2026"]
+}</code></pre>
+                    </div>
+
+                    <!-- Snippet 3: Python Client -->
+                    <div class="code-snippet" id="code-python" style="display: none;">
+<pre><code>import requests
+
+api_url = "http://127.0.0.1:8000/predict"
+payload = {
+    "patient_id": "PT-8492-AX",
+    "dna": "TAGCTAGCTAGCATGCCCTGTTGCTCCAGGTCCTGCAGGGCAGCCCGGCCTCCTCA",
+    "bmi": 32.4,
+    "age": 54,
+    "hba1c": 6.8,
+    "family_history": 1,
+    "sedentary_hours": 6.0
+}
+
+response = requests.post(api_url, json=payload)
+data = response.json()
+
+print(f"Calibrated Multimodal Risk: {data['final_risk_score'] * 100:.1f}%")
+print(f"Genomic Markers: {data['detected_markers']}")</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Author & Researcher Profile Section -->
+    <section class="section" id="author">
+        <div class="container">
+            <div class="author-card">
+                <div class="author-grid">
+                    <div class="author-portrait-wrap">
+                        <img src="assets/images/tariq_jamal.jpeg" alt="Engr. Tariq Jamal" class="author-img">
+                        <span class="author-role-badge">Lead Researcher</span>
+                    </div>
+
+                    <div class="author-info">
+                        <h3 class="author-name">Engr. Tariq Jamal</h3>
+                        <div class="author-titles">
+                            Technical Project Manager <span class="text-white">|</span> PhD Scholar (AI & Data Science) <span class="text-white">|</span> Lead AI Engineer
+                        </div>
+
+                        <p class="author-bio">
+                            Strategic Technical Project Manager, AI Agent Developer, and Lead AI Engineer with <strong>10+ years of experience</strong> leading digital transformation, agentic AI systems, and high-impact data-driven initiatives. Principal Investigator and author of <strong>GenomeGPT</strong>, specializing in multimodal deep learning, LLMOps, RAG architectures, Google Agent Development Kit (ADK), and cognitive AI governance (CPMAI).
+                        </p>
+
+                        <div class="author-badges-row">
+                            <span class="skill-tag"><i class="fas fa-brain text-primary me-1"></i> Multimodal AI & Deep Learning</span>
+                            <span class="skill-tag"><i class="fas fa-dna text-success me-1"></i> Bioinformatics & Genomic Signals</span>
+                            <span class="skill-tag"><i class="fas fa-book-medical text-info me-1"></i> RAG & Vector Databases</span>
+                            <span class="skill-tag"><i class="fas fa-user-gear text-warning me-1"></i> Clinician RLHF & PPO</span>
+                            <span class="skill-tag"><i class="fas fa-shield-halved text-danger me-1"></i> AI Ethics & Governance (CPMAI)</span>
+                        </div>
+
+                        <div class="author-social-links">
+                            <a href="https://tariq1990.github.io/" target="_blank" rel="noopener" class="btn btn-sm btn-primary">
+                                <i class="fas fa-globe"></i> Personal Website
+                            </a>
+                            <a href="mailto:engr.tariqjamal1990@gmail.com" class="btn btn-sm btn-secondary">
+                                <i class="fas fa-envelope"></i> Email Directly
+                            </a>
+                            <a href="https://www.linkedin.com/in/engr-tariq-jamal-0b601b93" target="_blank" rel="noopener" class="btn btn-sm btn-secondary">
+                                <i class="fab fa-linkedin"></i> LinkedIn
+                            </a>
+                            <a href="https://github.com/Tariq1990" target="_blank" rel="noopener" class="btn btn-sm btn-secondary">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
+                            <a href="https://www.credly.com/users/tariq-jamal.1d192d9b" target="_blank" rel="noopener" class="btn btn-sm btn-outline">
+                                <i class="fas fa-award"></i> Credly Badges
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Citation & BibTeX Section -->
+    <section class="section" id="citation" style="background: rgba(4, 8, 16, 0.5);">
+        <div class="container">
+            <div class="section-header" style="margin-bottom: 2rem;">
+                <span class="section-tag"><i class="fas fa-quote-right"></i> Academic Citation</span>
+                <h3 class="section-title" style="font-size: 1.85rem;">Cite GenomeGPT in Your Research</h3>
+                <p class="section-desc">
+                    If you build upon GenomeGPT's multimodal fusion architecture, synthetic genomic benchmarks, or RAG explainability framework, please cite this PhD thesis work:
+                </p>
+            </div>
+
+            <div class="bibtex-box">
+                <button class="btn btn-sm btn-secondary copy-bibtex-btn" id="copyBibtexBtn">
+                    <i class="far fa-copy me-1"></i> Copy BibTeX
+                </button>
+                <pre id="bibtexCode"><code>@phdthesis{jamal2026genomegpt,
+  title     = {GenomeGPT: A Multimodal and Retrieval-Grounded Framework for Early Diabetes Risk Assessment with Human Feedback Optimization},
+  author    = {Jamal, Engr. Tariq},
+  year      = {2026},
+  school    = {PhD Research in Artificial Intelligence & Data Science},
+  url       = {https://tariq1990.github.io/GenomeGPT/},
+  note      = {REC-2 Committee Defense Milestone & Experimental Prototype}
+}</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- Site Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="brand-wrapper mb-3" style="margin-bottom: 1rem;">
+                        <div class="brand-icon"><i class="fas fa-dna"></i></div>
+                        <div class="brand-name">GenomeGPT</div>
+                    </div>
+                    <p style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+                        Advancing early disease detection through the synergistic convergence of genomics, clinical data science, and evidence-grounded AI.
+                    </p>
+                    <div class="d-flex gap-2">
+                        <a href="https://github.com/Tariq1990" target="_blank" rel="noopener" class="btn btn-sm btn-secondary"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/engr-tariq-jamal-0b601b93" target="_blank" rel="noopener" class="btn btn-sm btn-secondary"><i class="fab fa-linkedin"></i></a>
+                        <a href="mailto:engr.tariqjamal1990@gmail.com" class="btn btn-sm btn-secondary"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h5>Navigation</h5>
+                    <ul class="footer-links">
+                        <li><a href="#overview">Overview & Impact</a></li>
+                        <li><a href="#simulator">Patient Simulator</a></li>
+                        <li><a href="#architecture">Multimodal Architecture</a></li>
+                        <li><a href="#video-presentation">Defense Video</a></li>
+                        <li><a href="#benchmarks">Empirical Benchmarks</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h5>Research Artifacts</h5>
+                    <ul class="footer-links">
+                        <li><a href="Thesis/thesis_v1.pdf" target="_blank">Doctoral Thesis (PDF)</a></li>
+                        <li><a href="paper_Genome_GPT/latex_paper_writing/GenomeGPT_v4.pdf" target="_blank">Research Paper v4 (PDF)</a></li>
+                        <li><a href="REC_2_prep/Final_GenomeGPT_Diabetes_Framework_Tariq_Jamal.pptx" download>Defense Presentation (PPTX)</a></li>
+                        <li><a href="submission_final/docs/ARCHITECTURE.md" target="_blank">Architecture Spec</a></li>
+                        <li><a href="submission_final/phd_novel_model/PROJECT_REPORT.md" target="_blank">Engineering Report</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h5>Contact & Lab</h5>
+                    <ul class="footer-links">
+                        <li><a href="mailto:engr.tariqjamal1990@gmail.com"><i class="fas fa-envelope me-1"></i> engr.tariqjamal1990@gmail.com</a></li>
+                        <li><a href="https://tariq1990.github.io/" target="_blank"><i class="fas fa-globe me-1"></i> tariq1990.github.io</a></li>
+                        <li><span style="color: var(--text-dim); font-size: 0.85rem;"><i class="fas fa-location-dot me-1"></i> Peshawar, KP, Pakistan</span></li>
                     </ul>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <section id="features" class="bg-light py-5">
-        <div class="container">
-            <h2 class="text-center mb-4">Key Features</h2>
-            <div class="row">
-                <div class="col-md-4 mb-4">
-                    <div class="card h-100">
-                        <div class="card-body text-center">
-                            <h5 class="card-title">Genomic Analysis</h5>
-                            <p class="card-text">Advanced processing of DNA sequences to identify genetic markers associated with diabetes risk.</p>
-                        </div>
-                    </div>
+            <div class="footer-bottom">
+                <div>
+                    &copy; 2026 Engr. Tariq Jamal. All rights reserved. Open-source research licensed under MIT.
                 </div>
-                <div class="col-md-4 mb-4">
-                    <div class="card h-100">
-                        <div class="card-body text-center">
-                            <h5 class="card-title">Clinical Integration</h5>
-                            <p class="card-text">Combines genomic data with clinical parameters like BMI, HbA1c, and family history for comprehensive risk assessment.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4 mb-4">
-                    <div class="card h-100">
-                        <div class="card-body text-center">
-                            <h5 class="card-title">AI-Powered Prediction</h5>
-                            <p class="card-text">Utilizes state-of-the-art machine learning models including novel fusion algorithms for accurate predictions.</p>
-                        </div>
-                    </div>
+                <div>
+                    PhD Research Thesis Project • GenomeGPT AI Platform
                 </div>
             </div>
-        </div>
-    </section>
-
-    <section id="getting-started" class="py-5">
-        <div class="container">
-            <h2 class="text-center mb-4">Getting Started</h2>
-            <div class="row">
-                <div class="col-lg-8 mx-auto">
-                    <ol class="list-group list-group-numbered">
-                        <li class="list-group-item">Clone the repository: <code>git clone https://github.com/GenomeGPT/GenomeGPT.github.io.git</code></li>
-                        <li class="list-group-item">Install Python dependencies: <code>pip install -r submission_final/phd_novel_model/requirements.txt</code></li>
-                        <li class="list-group-item">Run the API server: <code>.\submission_final\scripts\run_api.ps1</code></li>
-                        <li class="list-group-item">Access the web interface at <code>http://127.0.0.1:8000/app/</code></li>
-                    </ol>
-                    <p class="mt-3">For detailed instructions, see the <a href="submission_final/README.md">README</a>.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="research-highlights" class="py-5">
-        <div class="container">
-            <h2 class="text-center mb-4">Research Highlights</h2>
-            <div class="row">
-                <div class="col-md-4 mb-4">
-                    <div class="card h-100 border-primary">
-                        <div class="card-body text-center">
-                            <div class="mb-3">
-                                <i class="fas fa-dna fa-3x text-primary"></i>
-                            </div>
-                            <h5 class="card-title">Novel Fusion Algorithm</h5>
-                            <p class="card-text">Developed a proprietary multimodal fusion technique that outperforms traditional methods by 15-20% in diabetes prediction accuracy.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4 mb-4">
-                    <div class="card h-100 border-success">
-                        <div class="card-body text-center">
-                            <div class="mb-3">
-                                <i class="fas fa-chart-line fa-3x text-success"></i>
-                            </div>
-                            <h5 class="card-title">Clinical Validation</h5>
-                            <p class="card-text">Validated on multiple datasets including PIMA Indian Diabetes Dataset and synthetic genomic sequences with AUC scores >0.85.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4 mb-4">
-                    <div class="card h-100 border-info">
-                        <div class="card-body text-center">
-                            <div class="mb-3">
-                                <i class="fas fa-brain fa-3x text-info"></i>
-                            </div>
-                            <h5 class="card-title">AI Integration</h5>
-                            <p class="card-text">Incorporates RAG (Retrieval-Augmented Generation) for medical literature integration and explainable AI features.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="impact" class="bg-light py-5">
-        <div class="container">
-            <h2 class="text-center mb-4">Research Impact</h2>
-            <div class="row">
-                <div class="col-lg-8 mx-auto">
-                    <div class="text-center mb-4">
-                        <h4>Key Metrics & Achievements</h4>
-                    </div>
-                    <div class="row text-center">
-                        <div class="col-md-3 mb-3">
-                            <div class="h2 text-primary">85%+</div>
-                            <p class="text-muted">Prediction Accuracy (AUC)</p>
-                        </div>
-                        <div class="col-md-3 mb-3">
-                            <div class="h2 text-success">15-20%</div>
-                            <p class="text-muted">Improvement over baselines</p>
-                        </div>
-                        <div class="col-md-3 mb-3">
-                            <div class="h2 text-info">2</div>
-                            <p class="text-muted">Modalities integrated</p>
-                        </div>
-                        <div class="col-md-3 mb-3">
-                            <div class="h2 text-warning">3</div>
-                            <p class="text-muted">UI Frameworks supported</p>
-                        </div>
-                    </div>
-                    <div class="mt-4">
-                        <blockquote class="blockquote text-center">
-                            <p class="mb-0">"This research demonstrates the potential of multimodal AI in healthcare, bridging genomics and clinical data for more accurate disease prediction."</p>
-                            <footer class="blockquote-footer mt-2">PhD Research Thesis</footer>
-                        </blockquote>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="documentation" class="py-5">
-        <div class="container">
-            <h2 class="text-center mb-4">Documentation</h2>
-            <div class="row">
-                <div class="col-md-6 mb-4">
-                    <div class="card">
-                        <div class="card-body">
-                            <h5 class="card-title">Research Paper</h5>
-                            <p class="card-text">Full draft of the research paper detailing the methodology, experiments, and results.</p>
-                            <a href="submission_final/phd_novel_model/RESEARCH_PAPER_FULL_DRAFT.md" class="btn btn-primary">Read Paper</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 mb-4">
-                    <div class="card">
-                        <div class="card-body">
-                            <h5 class="card-title">Project Report</h5>
-                            <p class="card-text">Comprehensive project report with implementation details and findings.</p>
-                            <a href="submission_final/phd_novel_model/PROJECT_REPORT.md" class="btn btn-primary">View Report</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 mb-4">
-                    <div class="card">
-                        <div class="card-body">
-                            <h5 class="card-title">Architecture</h5>
-                            <p class="card-text">Technical architecture documentation explaining the system design.</p>
-                            <a href="submission_final/docs/ARCHITECTURE.md" class="btn btn-primary">View Architecture</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 mb-4">
-                    <div class="card">
-                        <div class="card-body">
-                            <h5 class="card-title">Experiments</h5>
-                            <p class="card-text">Details of experiments conducted and reproducibility guidelines.</p>
-                            <a href="submission_final/docs/EXPERIMENTS.md" class="btn btn-primary">View Experiments</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="demo" class="bg-light py-5">
-        <div class="container text-center">
-            <h2>Interactive Demo</h2>
-            <p>Try our web-based demo for patient risk assessment. Note: This requires running the local API server.</p>
-            <p>For a live demo, clone the repository and follow the Quick Start guide in the README.</p>
-            <a href="submission_final/phd_novel_model/ui/index.html" class="btn btn-success btn-lg">Open Demo (Local)</a>
-        </div>
-    </section>
-
-    <section id="contact" class="py-5">
-        <div class="container">
-            <h2 class="text-center mb-4">Get In Touch</h2>
-            <div class="row justify-content-center">
-                <div class="col-lg-6">
-                    <div class="text-center">
-                        <p class="lead mb-4">Interested in collaborating or have questions about the research?</p>
-                        <div class="d-flex justify-content-center gap-3 mb-4">
-                            <a href="https://github.com/GenomeGPT/GenomeGPT.github.io" class="btn btn-outline-dark btn-lg">
-                                <i class="fab fa-github me-2"></i>GitHub
-                            </a>
-                            <a href="https://tariq1990.github.io/" class="btn btn-outline-info btn-lg">
-                                <i class="fas fa-globe me-2"></i>Portfolio
-                            </a>
-                            <a href="mailto:research@genomegpt.com" class="btn btn-outline-primary btn-lg">
-                                <i class="fas fa-envelope me-2"></i>Contact
-                            </a>
-                        </div>
-                        <p class="text-muted">This is an active PhD research project. Contributions and feedback are welcome!</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer class="bg-dark text-white py-4">
-        <div class="container text-center">
-            <p>&copy; 2026 GenomeGPT Project. PhD Research in Multimodal Diabetes Prediction.</p>
-            <p>
-                <a href="https://github.com/GenomeGPT/GenomeGPT.github.io" class="text-white me-3">View Source on GitHub</a> |
-                <a href="https://tariq1990.github.io/" class="text-white ms-3">Researcher's Portfolio</a>
-            </p>
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- High-Resolution Lightbox Modal -->
+    <div class="lightbox-modal" id="lightboxModal">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close lightbox">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="lightbox-content">
+            <img src="" alt="" class="lightbox-img" id="lightboxImg">
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+        </div>
+    </div>
+
+    <!-- Application Script -->
     <script src="script.js"></script>
 </body>
 </html>
